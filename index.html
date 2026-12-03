@@ -1,0 +1,108 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+# ¿Cómo puedo aprender más fácil las matemáticas?
+HTML_PAGINA = """
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Web desde Pydroid 3</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .contenedor {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            margin-top: 0;
+        }
+        .tarjeta {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 0.85em;
+            color: #777;
+            text-align: center;
+        }
+                .mensaje-final {
+            margin-top: 18px;
+            padding: 16px;
+            background-color: #f4f7fb;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>En este sitio web, abordaremos enfoques principales para ayudarte a aprender de una mejor manera las matemáticas, así como los errores mas comúnes al empezar a aprender algo nuevo en ella.</h1>
+        <p>Nosotros somos las personas que te guiaremos a un mejor desarrollo en tu entendimiento matemático, esperamos que sea de ayuda la información que acontinuación se proporcionará.</p>
+        
+        <div class="tarjeta">
+            <h3>¿Cómo tenerle el gusto a las matemáticas?</h3>
+            <p>Durante mucho tiempo las matemáticas me resultaron complicadas porque solía enfocarme en memorizar procedimientos y fórmulas sin comprender del todo su sentido, y cada error en un cálculo o en un planteamiento me hacía pensar que no tenía facilidad para la materia. Con el paso del tiempo noté que estudiar únicamente con la presión de obtener una calificación o de resolver rápido hacía que cualquier duda se sintiera como un obstáculo mayor. Cuando cambié la meta y comencé a prestar más atención al porqué de cada paso que al resultado inmediato, los temas empezaron a parecer más lógicos y menos forzados.
+            <p>También influyó bastante relacionar lo que se ve en clase con situaciones cotidianas o de interés personal,como las proporciones, los porcentajes, la probabilidad o la interpretación de gráficas que muestran cómo cambia una variable. Al analizar qué representa realmente un valor dentro de un problema, el contenido deja de verse como algo puramente abstracto o aislado y adquiere mayor utilidad.
+            <p>​En cuanto a la forma de estudiar, me ha funcionado mucho más avanzar en sesiones breves y constantes, comenzando con ejercicios básicos para ganar seguridad antes de abordar problemas más complejos, que intentar abarcar todo de golpe cerca de un examen. Explicar el procedimiento con mis propias palabras o anotar por qué se toma cada decisión me permite identificar con claridad qué conceptos domino y cuáles necesito repasar, además de que apoyarme en recursos visuales o herramientas interactivas facilita observar cómo se comportan los datos. A medida que se acumulan avances reales en la comprensión, la confianza aumenta y el interés por la materia surge de manera natural.
+            <p>Eso es lo que diría un alumno de secundaria y preparatoria, y sí, de cierta manera tiene razón, pero lo más esencial es tomar en cuenta que el gusto a las matemáticas siempre se va tomar solo si te gustan las clases del profesor y lo comprendes, o tienes esa capacidad de entender todo sin importar que tu maestro no sepa explicar.<p>
+            </div>
+
+        <div class="tarjeta">
+            <h3>¿Cómo puedo entender por si solo las matemáticas incluso cuando el profesor no explica bien?</h3>
+            <p>Aprender matemáticas de manera autónoma cuando la explicación en clase resulta insuficiente exige asumir un papel activo en el propio proceso de estudio y construir un método claro. En lugar de depender únicamente de lo que ocurre en el aula, el estudiante puede organizar su avance partiendo de los temas del programa y buscando fuentes confiables donde los conceptos se desarrollen paso a paso, como libros de texto bien estructurados, guías resueltas o explicaciones audiovisuales que muestren el razonamiento detrás de cada operación.  
+         <p>El estudio independiente cobra mayor solidez cuando se prioriza la comprensión del fundamento antes que la repetición mecánica. Al revisar un tema nuevo, conviene observar ejemplos resueltos con detenimiento para identificar por qué se elige determinado método y en qué condiciones resulta válido, para luego intentar resolver ejercicios similares sin mirar la solución. Cuando surge un bloqueo, detenerse a ubicar el punto exacto donde se perdió el hilo permite consultar una fuente distinta o revisar un concepto previo que quizá no quedó del todo firme.
+         <p>La constancia y la revisión personal son fundamentales para sostener este esfuerzo a lo largo del tiempo. Dedicar periodos regulares y breves de práctica, llevar registro de los errores frecuentes y comprobar los resultados mediante distintos caminos o representaciones gráficas ayuda a consolidar el criterio matemático. De este modo, el estudiante deja de ver la dificultad del entorno como una barrera definitiva y desarrolla la autonomía necesaria para avanzar con seguridad en la materia.<p>
+         </div>
+         
+         <div class="tarjeta">
+            <h3>¿Por qué debería de tomar en serio las matemáticas?</h3>
+            <p>Tomar en serio las matemáticas va mucho más allá de aprobar una asignatura escolar; representa una inversión directa en la capacidad de analizar situaciones con rigor y tomar decisiones fundamentadas. En un entorno donde abundan datos, cifras y argumentos aparentemente convincentes, el pensamiento matemático permite distinguir entre una afirmación sólida y una conclusión engañosa, evitando que una persona dependa únicamente de la intuición o de lo que otros aseguran.
+            <p>Más allá del cálculo numérico, su estudio entrena la mente para estructurar ideas, identificar patrones, dividir problemas complejos en partes manejables y verificar si un razonamiento realmente se sostiene. Estas habilidades resultan esenciales en la vida cotidiana, desde administrar recursos personales, evaluar tasas de interés o interpretar estadísticas, hasta planificar proyectos con criterio lógico.
+            <p>Asimismo, mantener una base firme en matemáticas amplía de manera significativa las opciones académicas y profesionales. Numerosas áreas —como las ciencias, la ingeniería, la economía, la tecnología, la salud e incluso las ciencias sociales— exigen comprender modelos cuantitativos y resolver problemas con precisión. Quien asume con compromiso esta disciplina desde la etapa escolar no solo fortalece su desempeño académico, sino que adquiere una herramienta duradera para desenvolverse con mayor autonomía y claridad en distintos ámbitos de su vida.<p>
+            </div>
+            
+            <div class="tarjeta">
+            <h3>¿Por dónde debo empezar para aprender más rápido las matemáticas?</h3>
+            <p>Para avanzar más rápido en matemáticas sin sacrificar la comprensión, conviene empezar por revisar dónde están los huecos que frenan el avance y organizar el estudio en ciclos breves y constantes. Aprender con mayor rapidez no consiste en ir a las carreras, sino en detectar a tiempo el concepto anterior que no quedó del todo claro —como fracciones, signos, leyes de los exponentes o despejes— y reforzar únicamente lo necesario para poder seguir adelante sin tropiezos.
+            <p>​Al abordar un tema nuevo, resulta más efectivo partir de un ejemplo resuelto con calma que intentar memorizar una regla aislada. Observar cómo se identifican los datos, qué relación se plantea y por qué se elige determinado procedimiento ayuda a entender la lógica detrás del método, y repetir ese mismo ejercicio tapando la solución permite comprobar si la idea ya se asimiló antes de enfrentar problemas distintos.</p>
+            </div>
+                    <hr style="border: none; border-top: 1px solid #d0d7de; margin: 24px 0;">
+
+        <div class="mensaje-final">
+            <h3>Conclusión</h3>
+            <p>Desarrollar gusto y soltura en matemáticas no depende de un don innato ni de memorizar fórmulas bajo presión, sino de transformar la manera en que se aborda el estudio y de asumir un papel activo en el aprendizaje. Cuando la meta deja de ser únicamente obtener una calificación o responder con rapidez y pasa a centrarse en comprender el porqué de cada paso, los errores pierden su carga de frustración y se convierten en señales útiles para revisar lo que aún no está firme. Conectar los conceptos con situaciones reales o de interés personal les da sentido, mientras que avanzar mediante sesiones breves, ejemplos resueltos, práctica escalonada y apoyos visuales permite construir dominio paso a paso.</p>
+            <p>Esta forma de trabajar adquiere aún mayor valor cuando las condiciones en el aula no son las ideales o cuando la explicación del docente resulta insuficiente, ya que la autonomía permite buscar fuentes claras, detectar vacíos previos y sostener el avance por cuenta propia. Tomar en serio las matemáticas desde esta perspectiva no solo facilita el recorrido académico y amplía horizontes profesionales, sino que fortalece el criterio lógico y la capacidad de analizar problemas con claridad en la vida cotidiana. Al final, el gusto por la materia nace de esa suma de pequeñas comprensiones que devuelven la confianza y hacen que lo difícil empiece a tener sentido.</p>     
+            <ul>
+        </footer>
+    </div>
+</body>
+</html>
+"""
+
+@app.route('/')
+def inicio():
+    return render_template_string(HTML_PAGINA)
+
+if __name__ == '__main__':
+    # Ejecuta el servidor en el puerto 5000
+    app.run(host='0.0.0.0', port=5000)
